@@ -3,6 +3,7 @@ from __future__ import annotations
 from flask import Flask
 from flask_cors import CORS
 
+from config import load_environment
 from routes.chat import chat_bp
 from routes.inventory import inventory_bp
 from routes.stats import stats_bp
@@ -11,6 +12,8 @@ from utils.validators import AppError
 
 
 def create_app() -> Flask:
+    load_environment()
+
     app = Flask(__name__)
     CORS(app)
 

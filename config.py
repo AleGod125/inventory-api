@@ -6,7 +6,17 @@ from functools import lru_cache
 from dotenv import load_dotenv
 from supabase import Client, create_client
 
-load_dotenv()
+_ENV_LOADED = False
+
+
+def load_environment() -> None:
+    global _ENV_LOADED
+    if not _ENV_LOADED:
+        load_dotenv()
+        _ENV_LOADED = True
+
+
+load_environment()
 
 
 class Config:
